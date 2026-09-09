@@ -1,7 +1,6 @@
-"use client";
-
-import { useEffect, useRef } from "react";
 import type { Achievement } from "@/lib/getPortfolio";
+import type { CSSProperties } from "react";
+import Reveal from "@/components/Reveal";
 
 export default function Achievements({
   achievements,
@@ -10,32 +9,9 @@ export default function Achievements({
   achievements: Achievement[];
   stats: { value: string; label: string; sub: string }[];
 }) {
-  const sectionRef = useRef<HTMLElement>(null);
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.querySelectorAll(".ach-item").forEach((el, i) => {
-              setTimeout(() => {
-                (el as HTMLElement).style.opacity = "1";
-                (el as HTMLElement).style.transform = "translateY(0) scale(1)";
-              }, i * 90);
-            });
-          }
-        });
-      },
-      { threshold: 0.1 }
-    );
-    if (sectionRef.current) observer.observe(sectionRef.current);
-    return () => observer.disconnect();
-  }, []);
-
   return (
     <section
       id="achievements"
-      ref={sectionRef}
       aria-labelledby="achievements-heading"
       className="relative py-16 md:py-24 px-6 md:px-10 overflow-hidden"
     >
@@ -94,36 +70,31 @@ export default function Achievements({
         </div>
 
         {/* Stats row */}
-        <ul className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-14" role="list" aria-label="Key metrics">
+        <Reveal>
+          <ul className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-14" role="list" aria-label="Key metrics">
           {stats.map((s, i) => (
             <li
               key={s.label}
-              className="ach-item card-hover bg-white/70 dark:bg-ink-900/60 border border-stone-200 dark:border-ink-800 rounded-lg p-5 text-center"
-              style={{
-                opacity: 0,
-                transform: "translateY(16px) scale(0.97)",
-                transition: `opacity 0.5s ease ${i * 0.08}s, transform 0.5s ease ${i * 0.08}s`,
-              }}
+              className="ach-item reveal-item card-hover bg-white/70 dark:bg-ink-900/60 border border-stone-200 dark:border-ink-800 rounded-lg p-5 text-center"
+              style={{ "--reveal-i": i } as CSSProperties}
             >
               <p className="font-display text-3xl md:text-4xl font-bold text-accent mb-1">{s.value}</p>
               <p className="font-body text-sm font-medium text-stone-700 dark:text-ink-200 mb-0.5">{s.label}</p>
               <p className="font-mono text-[10px] text-stone-400 dark:text-ink-600">{s.sub}</p>
             </li>
           ))}
-        </ul>
+          </ul>
+        </Reveal>
 
         {/* Achievement cards */}
-        <ul className="grid grid-cols-1 sm:grid-cols-2 gap-5" role="list" aria-label="Achievements and certifications">
+        <Reveal>
+          <ul className="grid grid-cols-1 sm:grid-cols-2 gap-5" role="list" aria-label="Achievements and certifications">
           {achievements.map((ach, i) => (
             <li
               key={ach.title}
               aria-label={`${ach.type === "award" ? "Award" : "Certification"}: ${ach.title}`}
-              className="ach-item card-hover bg-white/70 dark:bg-ink-900/60 border border-stone-200 dark:border-ink-800 rounded-lg p-6 group flex items-start gap-4"
-              style={{
-                opacity: 0,
-                transform: "translateY(16px) scale(0.97)",
-                transition: `opacity 0.5s ease ${(i + 4) * 0.09}s, transform 0.5s ease ${(i + 4) * 0.09}s`,
-              }}
+              className="ach-item reveal-item card-hover bg-white/70 dark:bg-ink-900/60 border border-stone-200 dark:border-ink-800 rounded-lg p-6 group flex items-start gap-4"
+              style={{ "--reveal-i": i } as CSSProperties}
             >
               {/* Icon */}
               <div className={`flex-shrink-0 w-10 h-10 rounded-full flex items-center justify-center border ${
@@ -162,7 +133,8 @@ export default function Achievements({
               </div>
             </li>
           ))}
-        </ul>
+          </ul>
+        </Reveal>
       </div>
     </section>
   );

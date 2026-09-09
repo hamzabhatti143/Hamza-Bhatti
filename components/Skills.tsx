@@ -1,33 +1,10 @@
-"use client";
-
-import { useEffect, useRef } from "react";
 import type { SkillCategory } from "@/lib/getPortfolio";
+import type { CSSProperties } from "react";
+import Reveal from "@/components/Reveal";
 
 export default function Skills({ skillCategories }: { skillCategories: SkillCategory[] }) {
-  const sectionRef = useRef<HTMLElement>(null);
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.querySelectorAll(".skill-card").forEach((card, i) => {
-              setTimeout(() => {
-                (card as HTMLElement).style.opacity = "1";
-                (card as HTMLElement).style.transform = "translateY(0)";
-              }, i * 80);
-            });
-          }
-        });
-      },
-      { threshold: 0.1 }
-    );
-    if (sectionRef.current) observer.observe(sectionRef.current);
-    return () => observer.disconnect();
-  }, []);
-
   return (
-    <section id="skills" ref={sectionRef} aria-labelledby="skills-heading" className="relative py-16 md:py-24 px-6 md:px-10 overflow-hidden">
+    <section id="skills" aria-labelledby="skills-heading" className="relative py-16 md:py-24 px-6 md:px-10 overflow-hidden">
       {/* ── 3D floating decorations ── */}
       <div
         aria-hidden="true"
@@ -80,17 +57,14 @@ export default function Skills({ skillCategories }: { skillCategories: SkillCate
           <div aria-hidden="true" className="section-rule w-full mt-8" />
         </div>
 
-        <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6" role="list" aria-label="Skill categories">
+        <Reveal>
+          <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6" role="list" aria-label="Skill categories">
           {skillCategories.map((cat, index) => (
             <li
               key={cat.category}
               aria-label={`${cat.category} skills`}
-              className="skill-card card-hover bg-white/70 dark:bg-ink-900/60 border border-stone-200 dark:border-ink-800 rounded-lg p-6 group"
-              style={{
-                opacity: 0,
-                transform: "translateY(20px)",
-                transition: `opacity 0.5s ease ${index * 0.08}s, transform 0.5s ease ${index * 0.08}s`,
-              }}
+              className="skill-card reveal-item card-hover bg-white/70 dark:bg-ink-900/60 border border-stone-200 dark:border-ink-800 rounded-lg p-6 group"
+              style={{ "--reveal-i": index } as CSSProperties}
             >
               <span aria-hidden="true" className="font-mono text-xs text-stone-300 dark:text-ink-700 group-hover:text-accent/40 transition-colors mb-3 block">
                 {String(index + 1).padStart(2, "0")}
@@ -111,7 +85,8 @@ export default function Skills({ skillCategories }: { skillCategories: SkillCate
               </ul>
             </li>
           ))}
-        </ul>
+          </ul>
+        </Reveal>
       </div>
     </section>
   );

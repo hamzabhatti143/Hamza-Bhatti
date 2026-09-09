@@ -1,21 +1,15 @@
-"use client";
-
-import { useState } from "react";
 import { personalInfo } from "@/data/portfolio";
 
+// Server component: the hover tooltip is pure CSS (group-hover), so no client JS.
 export default function WhatsAppFloat() {
-  const [hovered, setHovered] = useState(false);
-
   return (
-    <div className="fixed left-5 bottom-8 z-50 flex items-center gap-3">
+    <div className="group fixed left-5 bottom-8 z-50 flex items-center gap-3">
       {/* Button */}
       <a
         href={personalInfo.whatsapp}
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Chat on WhatsApp"
-        onMouseEnter={() => setHovered(true)}
-        onMouseLeave={() => setHovered(false)}
         className="relative flex-shrink-0 flex items-center justify-center rounded-full bg-[#25D366] shadow-lg shadow-[#25D366]/30 hover:bg-[#20c05a] transition-all duration-300 hover:scale-110"
         style={{ width: 52, height: 52 }}
       >
@@ -30,12 +24,10 @@ export default function WhatsAppFloat() {
         </svg>
       </a>
 
-      {/* Tooltip — slides right from the button */}
+      {/* Tooltip — slides right from the button on hover (CSS only) */}
       <span
         aria-hidden="true"
-        className={`font-mono text-[11px] tracking-wide text-white bg-[#25D366] px-3 py-1.5 rounded-full shadow-md whitespace-nowrap transition-all duration-300 ${
-          hovered ? "opacity-100 translate-x-0" : "opacity-0 -translate-x-2 pointer-events-none"
-        }`}
+        className="font-mono text-[11px] tracking-wide text-white bg-[#25D366] px-3 py-1.5 rounded-full shadow-md whitespace-nowrap transition-all duration-300 opacity-0 -translate-x-2 pointer-events-none group-hover:opacity-100 group-hover:translate-x-0"
       >
         {personalInfo.phone}
       </span>

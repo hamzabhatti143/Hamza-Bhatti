@@ -1,33 +1,10 @@
-"use client";
-
-import { useEffect, useRef } from "react";
 import type { Education as EducationType } from "@/lib/getPortfolio";
+import type { CSSProperties } from "react";
+import Reveal from "@/components/Reveal";
 
 export default function Education({ education }: { education: EducationType[] }) {
-  const sectionRef = useRef<HTMLElement>(null);
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.querySelectorAll(".edu-card").forEach((card, i) => {
-              setTimeout(() => {
-                (card as HTMLElement).style.opacity = "1";
-                (card as HTMLElement).style.transform = "translateX(0)";
-              }, i * 150);
-            });
-          }
-        });
-      },
-      { threshold: 0.15 }
-    );
-    if (sectionRef.current) observer.observe(sectionRef.current);
-    return () => observer.disconnect();
-  }, []);
-
   return (
-    <section id="education" ref={sectionRef} aria-labelledby="education-heading" className="relative py-16 md:py-24 px-6 md:px-10 overflow-hidden">
+    <section id="education" aria-labelledby="education-heading" className="relative py-16 md:py-24 px-6 md:px-10 overflow-hidden">
       {/* ── 3D floating decorations ── */}
       <div
         aria-hidden="true"
@@ -70,18 +47,15 @@ export default function Education({ education }: { education: EducationType[] })
           <div aria-hidden="true" className="section-rule w-full mt-8" />
         </div>
 
-        <ol className="relative" aria-label="Education timeline">
+        <Reveal>
+          <ol className="relative" aria-label="Education timeline">
           <div aria-hidden="true" className="hidden md:block absolute left-6 top-4 bottom-4 w-px bg-gradient-to-b from-accent/40 via-stone-200 dark:via-ink-800 to-transparent" />
 
           {education.map((edu, index) => (
             <li
               key={edu.degree}
-              className="edu-card relative md:pl-20 mb-12 last:mb-0"
-              style={{
-                opacity: 0,
-                transform: "translateX(-20px)",
-                transition: `opacity 0.6s ease ${index * 0.15}s, transform 0.6s ease ${index * 0.15}s`,
-              }}
+              className="edu-card reveal-item relative md:pl-20 mb-12 last:mb-0"
+              style={{ "--reveal-i": index, "--reveal-x": "-20px", "--reveal-y": "0px", "--reveal-step": "150ms" } as CSSProperties}
             >
               {/* Timeline dot */}
               <div aria-hidden="true" className="hidden md:flex absolute left-0 top-1 w-12 h-12 rounded-full border border-stone-200 dark:border-ink-700 bg-stone-50 dark:bg-ink-900 items-center justify-center transition-colors">
@@ -113,7 +87,8 @@ export default function Education({ education }: { education: EducationType[] })
               </article>
             </li>
           ))}
-        </ol>
+          </ol>
+        </Reveal>
       </div>
     </section>
   );

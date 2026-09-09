@@ -402,6 +402,26 @@ body {
 .card-hover:hover { transform: translateY(-4px); box-shadow: 0 20px 60px rgba(0,0,0,0.4); }
 .card-hover:hover::after { width: 100%; }
 
+/* ─────────────────────────────────────
+   SCROLL REVEAL (see components/Reveal.tsx)
+   Items start hidden and animate in when their <Reveal> group scrolls into view.
+   Per-item stagger via --reveal-i; direction/timing overridable per section.
+───────────────────────────────────── */
+.reveal-item {
+  opacity: 0;
+  transform: translate(var(--reveal-x, 0px), var(--reveal-y, 20px));
+  transition: opacity 0.55s ease, transform 0.55s ease;
+  transition-delay: calc(var(--reveal-i, 0) * var(--reveal-step, 80ms));
+  will-change: opacity, transform;
+}
+.reveal-group.is-visible .reveal-item {
+  opacity: 1;
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .reveal-item { opacity: 1; transform: none; transition: none; }
+}
+
 /* Scrollbar */
 ::-webkit-scrollbar        { width: 6px; }
 ::-webkit-scrollbar-track  { background: #e7e5e4; }
