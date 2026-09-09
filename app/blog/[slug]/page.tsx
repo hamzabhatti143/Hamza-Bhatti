@@ -52,12 +52,20 @@ export default async function BlogPostPage({
   const post = getPost(slug);
   if (!post) notFound();
 
-  // Two related posts for internal linking at the foot of the article.
-  const related = getAllPosts().filter((p) => p.slug !== slug).slice(0, 2);
+  // Related posts for internal linking at the foot of the article: rank the other
+  // posts by how many tags they share with this one (most in common first), break
+  // ties by recency, and take the top 3. Posts with no shared tags naturally sort
+  // last, so this still falls back to recent posts when there's no tag overlap.
+  const related = getAllPosts()
+    .filter((p) => p.slug !== slug)
+    .map((p) => ({ post: p, shared: p.tags.filter((t) => post.tags.includes(t)).length }))
+    .sort((a, b) => b.shared - a.shared || +new Date(b.post.date) - +new Date(a.post.date))
+    .slice(0, 3)
+    .map((r) => r.post);
 
   const articleSchema = {
     "@context": "https://schema.org",
-    "@type": "Article",
+    "@type": "BlogPosting",
     headline: post.title,
     description: post.description,
     datePublished: post.date,
@@ -156,7 +164,7 @@ export default async function BlogPostPage({
 
           {related.length > 0 && (
             <div className="mt-6 pt-6 border-t border-stone-200 dark:border-ink-800">
-              <h2 className="font-mono text-xs tracking-widest uppercase text-accent mb-4">Keep reading</h2>
+              <h2 className="font-mono text-xs tracking-widest uppercase text-accent mb-4">Related posts</h2>
               <ul className="space-y-2" role="list">
                 {related.map((r) => (
                   <li key={r.slug}>
