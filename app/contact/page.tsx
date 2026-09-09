@@ -153,6 +153,35 @@ export default async function ContactPage() {
             </div>
           </aside>
         </div>
+
+        {/* What to expect */}
+        <div className="mt-16 rounded-xl border border-stone-200 dark:border-ink-800 bg-stone-50/60 dark:bg-ink-950/50 p-7 md:p-10 max-w-3xl">
+          <h2 className="font-display text-2xl md:text-3xl font-bold text-stone-900 dark:text-ink-50 mb-5">
+            What happens after you reach out
+          </h2>
+          <div className="space-y-4 font-body text-stone-600 dark:text-ink-300 leading-relaxed">
+            <p>
+              Your message comes straight to me — there&apos;s no agency or account
+              manager in between. I usually reply within a day or two with a few pointed
+              questions about your goals, timeline, and where the project stands today.
+              If it&apos;s a fit, you&apos;ll get an honest scope and a realistic
+              estimate; if it isn&apos;t, I&apos;ll tell you plainly and point you
+              somewhere better rather than take work I can&apos;t do well.
+            </p>
+            <p>
+              The projects I enjoy most are full-stack builds on Next.js, FastAPI, and
+              PostgreSQL, AI features using the OpenAI Agents SDK and RAG, and technical
+              SEO work that makes existing sites faster and easier to find. I&apos;ve
+              shipped production AI apps like the Agri Tech AI Platform, placed in the
+              Top 10 at the Innovista Agentic AI Hackathon, and worked as a Next.js
+              Developer at N6N where I cut production bugs by 30% with automated testing.
+              Whether you&apos;re a founder validating an idea or a team that just needs
+              an extra pair of experienced hands, tell me what you&apos;re building and
+              what &quot;done&quot; looks like — the more context you share, the more
+              useful my first reply will be.
+            </p>
+          </div>
+        </div>
       </section>
     </PageFrame>
   );

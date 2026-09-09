@@ -16,6 +16,7 @@ type Service = {
   id: string;
   title: string;
   answer: string;
+  detail: string;
   who: string;
   process: string[];
 };
@@ -26,6 +27,8 @@ const services: Service[] = [
     title: "Full-Stack Web Development",
     answer:
       "I design and build complete web applications end to end with Next.js on the frontend and FastAPI plus PostgreSQL on the backend.",
+    detail:
+      "This is the exact stack behind work like my Outreach Tool for SEO — a Next.js frontend against a Python service and a Neon PostgreSQL database — and the FastAPI-and-Postgres marketplace patterns I write about on my blog. As a Next.js Developer at N6N I shipped scalable frontends against typed REST APIs and cut production bugs by 30% through automated testing and QA. Everything is typed from the database schema up to the React component, so features are predictable to extend and safe to refactor rather than a pile of surprises six months later.",
     who: "Startups and businesses that need a real product — not a template — with a frontend and backend that are built to scale together.",
     process: [
       "We scope the product, data model, and key user flows together.",
@@ -39,6 +42,8 @@ const services: Service[] = [
     title: "AI-Integrated Applications",
     answer:
       "I add practical AI to your product — agentic AI workflows, RAG chatbots grounded in your own data, and automation that removes real busywork.",
+    detail:
+      "I don't just call an API and hope for the best. For the Agri Tech AI Platform I orchestrated four Agentic AI models across a Dockerized microservices architecture, where automated matching improved compatibility accuracy by 40%. I build RAG chatbots grounded in your own content, agent workflows on the OpenAI Agents SDK, and Hugging Face model integrations — the same techniques that earned a Top 10 finish at the Innovista Agentic AI Hackathon and Top 50 at Lablab AI. Every agent ships with evaluation and guardrails so its behaviour is measurable, not a black box you have to trust blindly.",
     who: "Teams who want AI that solves an actual problem in their product, not a gimmick bolted on for a demo.",
     process: [
       "We identify where AI genuinely adds value to your workflow.",
@@ -52,6 +57,8 @@ const services: Service[] = [
     title: "SEO Audits & Optimization",
     answer:
       "I handle complete SEO — not just the technical foundations, but on-page optimization, keyword and content structure, and the fixes that get your site crawled, indexed, and ranked.",
+    detail:
+      "SEO isn't a side skill I bolt on — I built the Outreaching Tool for SEO with Next.js, Python, and Agentic AI to optimise outreach campaigns, and I treat technical, on-page, and content work as one connected system. In practice that means Core Web Vitals and crawl and index health, structured data and metadata, keyword and content structure, and the internal linking that spreads authority across a site. This portfolio is its own proof: server-rendered JSON-LD, a spec-compliant llms.txt, and a mobile Lighthouse performance score in the mid-90s that I keep an eye on release to release.",
     who: "Site owners who want to rank and stay ranked across the full SEO picture — technical, on-page, and content.",
     process: [
       "I audit the full picture: technical health, on-page, keywords, and content.",
@@ -65,6 +72,8 @@ const services: Service[] = [
     title: "WordPress Development",
     answer:
       "I build clean, fast, responsive WordPress websites for businesses that need a maintainable site they can update themselves.",
+    detail:
+      "When a full custom stack would be overkill, I ship WordPress sites the owner can actually run — like Super Moms Homeschooling, a resource-rich site for homeschooling families, and Garden Decore, a product-focused catalogue for garden decoration. Both are fully responsive, tuned for speed and on-page SEO, and handed over with a content structure that's genuinely easy to update. You get a polished, brand-matched site without being locked into a developer for every small change — and because I also do the technical SEO, the site is built to be found, not just built to look good.",
     who: "Small businesses and content-driven brands that want a polished, easy-to-manage website without a heavy custom stack.",
     process: [
       "We agree on structure, design direction, and content needs.",
@@ -122,8 +131,12 @@ export default function ServicesPage() {
                 </h2>
               </div>
 
-              <p className="font-body text-lg text-stone-700 dark:text-ink-200 leading-relaxed mb-6 max-w-3xl">
+              <p className="font-body text-lg text-stone-700 dark:text-ink-200 leading-relaxed mb-4 max-w-3xl">
                 {service.answer}
+              </p>
+
+              <p className="font-body text-[15px] text-stone-600 dark:text-ink-300 leading-relaxed mb-6 max-w-3xl">
+                {service.detail}
               </p>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
