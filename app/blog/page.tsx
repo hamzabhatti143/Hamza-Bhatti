@@ -3,6 +3,7 @@ import Link from "next/link";
 import PageFrame from "@/components/PageFrame";
 import PageHeader from "@/components/PageHeader";
 import JsonLd from "@/components/JsonLd";
+import Reveal from "@/components/ui/Reveal";
 import { getAllPosts, formatDate } from "@/lib/blog";
 import { SITE, SITE_URL } from "@/lib/site";
 
@@ -12,6 +13,12 @@ export const metadata: Metadata = {
     "I write about full-stack development, Next.js, FastAPI, PostgreSQL, AI integration, and SEO — practical, first-person guides from real projects.",
   alternates: { canonical: "/blog" },
 };
+
+const ArrowIcon = () => (
+  <svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
+    <path d="M5 12h14M12 5l7 7-7 7" />
+  </svg>
+);
 
 export default function BlogIndexPage() {
   const posts = getAllPosts();
@@ -41,54 +48,57 @@ export default function BlogIndexPage() {
           title={<>Notes from the build.</>}
           lead={
             <>
-              I write about the things I actually work on — full-stack architecture,
-              AI integration, PostgreSQL, and the SEO that most developers
-              skip. Practical, first-person, and drawn from real projects.
+              I write about the things I actually work on — full-stack architecture, AI
+              integration, PostgreSQL, and the SEO that most developers skip. Practical,
+              first-person, and drawn from real projects.
             </>
           }
         />
 
         <ul className="mt-14 space-y-5" role="list">
-          {posts.map((post) => (
+          {posts.map((post, i) => (
             <li key={post.slug}>
-              <Link
-                href={`/blog/${post.slug}`}
-                className="card-hover group block rounded-xl border border-stone-200 dark:border-ink-800 bg-stone-50/60 dark:bg-ink-950/50 p-6 md:p-8"
-              >
-                <div className="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-xs text-stone-500 dark:text-ink-500 mb-3">
-                  <time dateTime={post.date}>{formatDate(post.date)}</time>
-                  <span aria-hidden="true">·</span>
-                  <span>{post.readingTime}</span>
-                </div>
+              <Reveal delay={i * 60}>
+                <Link
+                  href={`/blog/${post.slug}`}
+                  className="group block"
+                  style={{ textDecoration: "none" }}
+                >
+                  <div className="glass transition-all group-hover:shadow-[0_26px_54px_-22px_var(--a)]">
+                    <div className="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-xs text-mute mb-3">
+                      <time dateTime={post.date}>{formatDate(post.date)}</time>
+                      <span aria-hidden="true">·</span>
+                      <span>{post.readingTime}</span>
+                    </div>
 
-                <h2 className="font-display text-2xl md:text-3xl font-semibold text-stone-900 dark:text-ink-50 group-hover:text-accent transition-colors duration-300 leading-snug">
-                  {post.title}
-                </h2>
+                    <h2 className="font-display text-2xl md:text-3xl font-semibold text-ink leading-snug transition-colors group-hover:text-a">
+                      {post.title}
+                    </h2>
 
-                <p className="font-body text-stone-600 dark:text-ink-300 mt-3 leading-relaxed max-w-2xl">
-                  {post.description}
-                </p>
+                    <p className="font-body text-mute mt-3 leading-relaxed max-w-2xl">
+                      {post.description}
+                    </p>
 
-                {post.tags.length > 0 && (
-                  <ul className="flex flex-wrap gap-2 mt-5" role="list">
-                    {post.tags.map((tag) => (
-                      <li
-                        key={tag}
-                        className="font-mono text-[11px] px-2.5 py-1 rounded-full border border-stone-200 dark:border-ink-700 text-stone-500 dark:text-ink-400"
-                      >
-                        {tag}
-                      </li>
-                    ))}
-                  </ul>
-                )}
+                    {post.tags.length > 0 && (
+                      <ul className="flex flex-wrap gap-2 mt-5" role="list">
+                        {post.tags.map((tag) => (
+                          <li key={tag} className="tag">
+                            {tag}
+                          </li>
+                        ))}
+                      </ul>
+                    )}
 
-                <span className="inline-flex items-center gap-1.5 font-mono text-xs text-accent mt-5 group-hover:gap-2.5 transition-all">
-                  Read article
-                  <svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
-                    <path d="M5 12h14M12 5l7 7-7 7" />
-                  </svg>
-                </span>
-              </Link>
+                    <span
+                      className="inline-flex items-center gap-1.5 font-mono text-xs mt-5 transition-all group-hover:gap-2.5"
+                      style={{ color: "var(--a)" }}
+                    >
+                      Read article
+                      <ArrowIcon />
+                    </span>
+                  </div>
+                </Link>
+              </Reveal>
             </li>
           ))}
         </ul>

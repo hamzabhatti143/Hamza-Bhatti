@@ -3,6 +3,9 @@ import Link from "next/link";
 import PageFrame from "@/components/PageFrame";
 import PageHeader from "@/components/PageHeader";
 import JsonLd from "@/components/JsonLd";
+import Reveal from "@/components/ui/Reveal";
+import Tilt from "@/components/ui/Tilt";
+import { getPortfolio } from "@/lib/getPortfolio";
 import { SITE, SITE_URL } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -39,114 +42,271 @@ const personSchema = {
   knowsAbout,
 };
 
-export default function AboutPage() {
+const HOW_I_WORK = [
+  {
+    title: "Types first",
+    body: "No any. No optional fields that shouldn't be optional. TypeScript strictness catches bugs before they can reach staging.",
+  },
+  {
+    title: "Accessible by default",
+    body: "WCAG contrast, semantic HTML, focus states and screen-reader text from the start — not retrofitted before launch.",
+  },
+  {
+    title: "Agents with guardrails",
+    body: "Every autonomous action has a human-approval path for high-stakes decisions. Automation that's safe enough to run unsupervised.",
+  },
+  {
+    title: "Small releases",
+    body: "One working feature per week to staging. You review real software, not mockups. Surprises surface early.",
+  },
+];
+
+export default async function AboutPage() {
+  const { skillCategories, education, experiences } = await getPortfolio();
+
+  const bbit = education.find((e) => e.institution.includes("Virtual University"));
+  const pftp = education.find((e) => e.institution.includes("PFTP"));
+  const govInit = education.find((e) => e.institution.includes("Governor"));
+  const techCrime = experiences.find((e) => e.company === "Technical Crime");
+  const n6n = experiences.find((e) => e.company === "N6N");
+
+  type TimelineEntry = {
+    type: "edu" | "work";
+    title: string;
+    org: string;
+    period?: string;
+    body: string;
+  };
+
+  const timeline: TimelineEntry[] = [
+    bbit && { type: "edu", title: bbit.degree, org: bbit.institution, body: bbit.description },
+    pftp && { type: "edu", title: pftp.degree, org: pftp.institution, body: pftp.description },
+    techCrime && {
+      type: "work",
+      title: techCrime.role,
+      org: techCrime.company,
+      period: techCrime.period,
+      body: techCrime.points[0],
+    },
+    govInit && {
+      type: "edu",
+      title: govInit.degree,
+      org: govInit.institution,
+      body: govInit.description,
+    },
+    n6n && {
+      type: "work",
+      title: n6n.role,
+      org: n6n.company,
+      period: n6n.period,
+      body: n6n.points[2],
+    },
+  ].filter(Boolean) as TimelineEntry[];
+
+  const aiGroup = skillCategories.find((c) => c.category === "AI & Modern Tech");
+  const webSkills = skillCategories
+    .filter((c) => ["Frontend", "Languages", "Frameworks & Tools"].includes(c.category))
+    .flatMap((g) => g.skills);
+
   return (
     <PageFrame>
       <JsonLd data={personSchema} />
 
       <section className="max-w-6xl mx-auto px-6 md:px-10 pt-32 pb-20 md:pt-40 md:pb-28">
-        <PageHeader
-          eyebrow="About"
-          title={<>I&apos;m Hamza Bhatti.</>}
-          lead={
-            <>
-              I&apos;m a full-stack developer with a frontend-leaning background and
-              hands-on SEO expertise, based in Karachi, Pakistan. I build
-              fast, accessible web applications and integrate AI into them so
-              products don&apos;t just look good — they work smarter.
-            </>
-          }
-        />
+        <PageHeader eyebrow="About" title="About me" />
 
-        <div className="mt-14 grid grid-cols-1 lg:grid-cols-3 gap-12">
-          {/* Narrative */}
-          <div className="lg:col-span-2 space-y-6 font-body text-base md:text-lg leading-relaxed text-stone-600 dark:text-ink-300">
-            <p>
-              My core stack is <strong className="text-stone-800 dark:text-ink-100">Next.js, FastAPI,
-              PostgreSQL, TypeScript, and Tailwind CSS</strong>. I like living on both
-              sides of the stack: crafting polished, responsive interfaces on the
-              frontend, then backing them with typed, well-structured APIs and
-              relational data models that hold up under real usage.
-            </p>
-            <p>
-              What sets my work apart is how I blend that engineering with AI. I build
-              agentic AI features using the <strong className="text-stone-800 dark:text-ink-100">OpenAI
-              Agents SDK</strong> and design <strong className="text-stone-800 dark:text-ink-100">RAG
-              (retrieval-augmented generation) systems</strong> that ground large
-              language models in real, project-specific data — the same approach that
-              powers the AI assistant on this very site. To me, AI isn&apos;t a
-              bolt-on gimmick; it&apos;s another tool for solving the actual problem in
-              front of a user.
-            </p>
-            <p>
-              I also bring something most developers don&apos;t: real
-              <strong className="text-stone-800 dark:text-ink-100"> SEO</strong> expertise —
-              and not just the technical side. I run full audits, handle on-page and
-              content optimization, fix crawlability and Core Web Vitals issues, and
-              structure metadata so the things I build are actually discoverable. That
-              hybrid technical-and-marketing skillset means I can ship a product and
-              help it get found.
-            </p>
-            <p>
-              I&apos;ve put this into practice across freelance client work and my own
-              AI-driven products — from a containerised, multi-agent agri-tech platform
-              to SEO outreach tooling and production apps with integrated AI chatbots.
-              I care about clean code, measurable outcomes, and shipping things that
-              last.
-            </p>
-            <p>
-              If that sounds like the kind of person you want on your project, take a
-              look at{" "}
-              <Link href="/projects" className="text-accent hover:text-accent-light underline underline-offset-4 decoration-accent/40">
-                what I&apos;ve built
-              </Link>{" "}
-              or the{" "}
-              <Link href="/services" className="text-accent hover:text-accent-light underline underline-offset-4 decoration-accent/40">
-                services I offer
-              </Link>
-              , and then{" "}
-              <Link href="/contact" className="text-accent hover:text-accent-light underline underline-offset-4 decoration-accent/40">
-                get in touch
-              </Link>
-              .
-            </p>
-          </div>
+        {/* Pull quote */}
+        <Reveal className="mt-10 mb-16">
+          <blockquote
+            className="font-display text-2xl md:text-3xl font-bold leading-snug pl-6"
+            style={{ color: "var(--a)", borderLeft: "3px solid var(--a)" }}
+          >
+            &ldquo;I build things that hold up long after launch.&rdquo;
+          </blockquote>
+        </Reveal>
 
-          {/* Facts sidebar */}
-          <aside className="space-y-8">
-            <div className="rounded-xl border border-stone-200 dark:border-ink-800 bg-stone-50 dark:bg-ink-950/60 p-6">
-              <h2 className="font-mono text-xs tracking-widest uppercase text-accent mb-4">At a glance</h2>
-              <dl className="space-y-3 font-body text-sm">
-                <div className="flex justify-between gap-4">
-                  <dt className="text-stone-500 dark:text-ink-500">Location</dt>
-                  <dd className="text-stone-800 dark:text-ink-200 text-right">Karachi, Pakistan</dd>
-                </div>
-                <div className="flex justify-between gap-4">
-                  <dt className="text-stone-500 dark:text-ink-500">Focus</dt>
-                  <dd className="text-stone-800 dark:text-ink-200 text-right">Full-Stack + AI</dd>
-                </div>
-                <div className="flex justify-between gap-4">
-                  <dt className="text-stone-500 dark:text-ink-500">Availability</dt>
-                  <dd className="text-stone-800 dark:text-ink-200 text-right">Remote, worldwide</dd>
-                </div>
-              </dl>
-            </div>
+        {/* My story + Quick facts */}
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+          <Reveal className="lg:col-span-2">
+            <Tilt className="h-full">
+              <h2
+                className="font-mono text-xs tracking-[0.3em] uppercase mb-5"
+                style={{ color: "var(--a)" }}
+              >
+                My story
+              </h2>
+              <div className="space-y-4 font-body text-base leading-relaxed text-mute">
+                <p>
+                  I&apos;m based in Karachi. I started with the fundamentals — HTML, CSS, then
+                  JavaScript and TypeScript — before moving into Next.js and shipping my first client
+                  sites as a freelancer on Fiverr.
+                </p>
+                <p>
+                  After building production interfaces at{" "}
+                  <strong className="text-ink">Technical Crime</strong> and{" "}
+                  <strong className="text-ink">N6N</strong>, I moved into agentic AI: agents built on
+                  the OpenAI Agents SDK, RAG pipelines grounded in real data, and n8n workflows that
+                  remove manual steps from client operations.
+                </p>
+                <p>
+                  I&apos;ve placed{" "}
+                  <strong className="text-ink">Top 10 at the Innovista Agentic AI Hackathon</strong>{" "}
+                  and{" "}
+                  <strong className="text-ink">Top 50 at Lablab AI</strong> among hundreds of global
+                  participants. My own AI products run alongside freelance work.
+                </p>
+              </div>
+            </Tilt>
+          </Reveal>
 
-            <div className="rounded-xl border border-stone-200 dark:border-ink-800 p-6">
-              <h2 className="font-mono text-xs tracking-widest uppercase text-accent mb-4">What I know</h2>
-              <ul className="flex flex-wrap gap-2" role="list">
-                {knowsAbout.map((item) => (
-                  <li
-                    key={item}
-                    className="skill-pill font-mono text-xs px-3 py-1.5 rounded-full border border-stone-200 dark:border-ink-700 text-stone-600 dark:text-ink-300"
-                  >
-                    {item}
-                  </li>
+          <Reveal>
+            <Tilt className="h-full">
+              <h2
+                className="font-mono text-xs tracking-[0.3em] uppercase mb-5"
+                style={{ color: "var(--a)" }}
+              >
+                Quick facts
+              </h2>
+              <dl className="space-y-5 font-body text-sm">
+                {(
+                  [
+                    ["Location", "Karachi, Pakistan"],
+                    ["Work", "Remote, worldwide"],
+                    ["Stack", "Next.js · FastAPI · PostgreSQL · TypeScript"],
+                    ["Daily tools", "Claude Code · Docker · Git"],
+                  ] as const
+                ).map(([dt, dd]) => (
+                  <div key={dt}>
+                    <dt
+                      className="font-mono text-[10px] tracking-widest uppercase mb-1"
+                      style={{ color: "var(--mute)" }}
+                    >
+                      {dt}
+                    </dt>
+                    <dd className="text-ink leading-snug">{dd}</dd>
+                  </div>
                 ))}
-              </ul>
-            </div>
-          </aside>
+              </dl>
+            </Tilt>
+          </Reveal>
         </div>
+
+        {/* How I work */}
+        <div className="mt-20">
+          <Reveal className="mb-10">
+            <h2 className="font-display text-2xl md:text-3xl font-bold text-ink">How I work</h2>
+          </Reveal>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {HOW_I_WORK.map((card, i) => (
+              <Reveal key={card.title} delay={i * 100}>
+                <Tilt className="h-full">
+                  <h3 className="font-display text-lg font-bold text-ink mb-3">{card.title}</h3>
+                  <p className="font-body text-sm text-mute leading-relaxed">{card.body}</p>
+                </Tilt>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+
+        {/* Journey timeline */}
+        <div className="mt-20">
+          <Reveal className="mb-10">
+            <h2 className="font-display text-2xl md:text-3xl font-bold text-ink">Journey</h2>
+          </Reveal>
+
+          <div className="relative">
+            <div
+              className="absolute top-0 bottom-0 left-[11px] w-px"
+              style={{ background: "var(--line)" }}
+              aria-hidden="true"
+            />
+            <div className="space-y-6 pl-10">
+              {timeline.map((entry, i) => (
+                <Reveal key={i} delay={i * 80} className="relative">
+                  <span
+                    className="absolute top-5 w-[23px] h-[23px] rounded-full border-2"
+                    style={{
+                      left: "calc(-2.5rem - 0px)",
+                      background: "var(--bg)",
+                      borderColor: entry.type === "work" ? "var(--a)" : "var(--mute)",
+                    }}
+                    aria-hidden="true"
+                  />
+                  <div className="glass p-5">
+                    <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1 mb-2">
+                      <h3 className="font-display text-base font-bold text-ink">{entry.title}</h3>
+                      <span className="font-mono text-xs text-mute">{entry.org}</span>
+                      {entry.period && (
+                        <span className="font-mono text-xs" style={{ color: "var(--a)" }}>
+                          {entry.period}
+                        </span>
+                      )}
+                    </div>
+                    <p className="font-body text-sm text-mute leading-relaxed">{entry.body}</p>
+                  </div>
+                </Reveal>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        {/* Toolbox */}
+        <div className="mt-20">
+          <Reveal className="mb-10">
+            <h2 className="font-display text-2xl md:text-3xl font-bold text-ink">Toolbox</h2>
+          </Reveal>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+            {aiGroup && (
+              <Reveal>
+                <div className="glass p-6">
+                  <h3
+                    className="font-mono text-xs tracking-[0.3em] uppercase mb-5"
+                    style={{ color: "var(--a)" }}
+                  >
+                    AI and agents
+                  </h3>
+                  <ul className="flex flex-wrap gap-2" role="list">
+                    {aiGroup.skills.map((s) => (
+                      <li key={s} className="tag">
+                        {s}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </Reveal>
+            )}
+            <Reveal>
+              <div className="glass p-6">
+                <h3
+                  className="font-mono text-xs tracking-[0.3em] uppercase mb-5"
+                  style={{ color: "var(--b)" }}
+                >
+                  Web and data
+                </h3>
+                <ul className="flex flex-wrap gap-2" role="list">
+                  {webSkills.map((s) => (
+                    <li key={s} className="tag">
+                      {s}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </Reveal>
+          </div>
+        </div>
+
+        {/* CTA */}
+        <Reveal className="mt-20 text-center space-y-6">
+          <p className="font-body text-mute text-lg">See what I&apos;ve shipped or get in touch.</p>
+          <div className="flex flex-wrap justify-center gap-4">
+            <Link href="/projects" className="btn btn-p">
+              See my projects
+            </Link>
+            <Link href="/contact" className="btn">
+              Get in touch
+            </Link>
+          </div>
+        </Reveal>
       </section>
     </PageFrame>
   );

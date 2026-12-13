@@ -1,16 +1,14 @@
-import Navbar from "@/components/Navbar";
-import Hero from "@/components/Hero";
-import Skills from "@/components/Skills";
-import Experience from "@/components/Experience";
-import Projects from "@/components/Projects";
-import Education from "@/components/Education";
-import Achievements from "@/components/Achievements";
-import Footer from "@/components/Footer";
-import PageLoader from "@/components/PageLoader";
-import ScrollProgress from "@/components/ScrollProgress";
-import HomeFaq from "@/components/HomeFaq";
-import { ReliableFrontend, AgenticAI } from "@/components/HomeFeatures";
-import JsonLd from "@/components/JsonLd";
+import Navbar        from "@/components/Navbar";
+import Hero          from "@/components/Hero";
+import Footer        from "@/components/Footer";
+import PageLoader    from "@/components/PageLoader";
+import JsonLd        from "@/components/JsonLd";
+import HomeMarquee   from "@/components/home/HomeMarquee";
+import HomeStats     from "@/components/home/HomeStats";
+import AboutSection  from "@/components/home/AboutSection";
+import FeaturedWork  from "@/components/home/FeaturedWork";
+import ProcessSection from "@/components/home/ProcessSection";
+import HomeCta       from "@/components/home/HomeCta";
 import { getPortfolio } from "@/lib/getPortfolio";
 import { SITE, SITE_URL } from "@/lib/site";
 
@@ -41,21 +39,16 @@ export default async function Home() {
     <main className="min-h-screen">
       <JsonLd data={homeSchema} />
       <PageLoader />
-      <ScrollProgress />
       <Navbar personalInfo={data.personalInfo} navLinks={data.navLinks} />
+
       <Hero personalInfo={data.personalInfo} />
+      <HomeMarquee />
+      <HomeStats projectCount={data.projects.length} />
+      <AboutSection />
+      <FeaturedWork projects={data.projects} />
+      <ProcessSection />
+      <HomeCta />
 
-      <ReliableFrontend />
-
-      <Skills skillCategories={data.skillCategories} />
-      <Experience experiences={data.experiences} />
-
-      <AgenticAI />
-
-      <Projects projects={data.projects} personalInfo={data.personalInfo} />
-      <Education education={data.education} />
-      <Achievements achievements={data.achievements} stats={data.stats} />
-      <HomeFaq />
       <Footer personalInfo={data.personalInfo} />
     </main>
   );

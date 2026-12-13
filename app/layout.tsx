@@ -1,27 +1,24 @@
 import type { Metadata } from "next";
-import { Playfair_Display, DM_Sans, Space_Mono } from "next/font/google";
+import { Syne, Outfit, Space_Mono } from "next/font/google";
 import "./globals.css";
 import { SITE_URL } from "@/lib/site";
 import { ThemeProvider } from "@/context/ThemeContext";
 import DeferredCursorGlow from "@/components/DeferredCursorGlow";
 import WhatsAppFloat from "@/components/WhatsAppFloat";
 import DeferredVisitorChat from "@/components/DeferredVisitorChat";
+import SceneLoader from "@/components/three/SceneLoader";
 
-const playfair = Playfair_Display({
+const syne = Syne({
   subsets: ["latin"],
-  // 900 (font-black) is unused anywhere on the site — dropping it trims @font-face
-  // rules from the render-blocking font CSS and avoids generating the 900 webfonts.
-  weight: ["400", "500", "600", "700"],
-  style: ["normal", "italic"],
-  variable: "--font-playfair",
+  weight: ["600", "800"],
+  variable: "--font-syne",
   display: "swap",
 });
 
-const dmSans = DM_Sans({
+const outfit = Outfit({
   subsets: ["latin"],
   weight: ["300", "400", "500", "600"],
-  style: ["normal", "italic"],
-  variable: "--font-dm-sans",
+  variable: "--font-outfit",
   display: "swap",
 });
 
@@ -91,7 +88,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`scroll-smooth dark ${playfair.variable} ${dmSans.variable} ${spaceMono.variable}`} suppressHydrationWarning>
+    <html lang="en" className={`scroll-smooth dark ${syne.variable} ${outfit.variable} ${spaceMono.variable}`} suppressHydrationWarning>
       <head>
         {/* ── No-flash theme init — runs before paint ── */}
         <script
@@ -101,6 +98,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         />
       </head>
       <body className="grain-overlay antialiased">
+        <SceneLoader />
         <DeferredCursorGlow />
         <WhatsAppFloat />
         <DeferredVisitorChat />

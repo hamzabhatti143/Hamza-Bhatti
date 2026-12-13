@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import PageFrame from "@/components/PageFrame";
 import PageHeader from "@/components/PageHeader";
 import JsonLd from "@/components/JsonLd";
+import Reveal from "@/components/ui/Reveal";
 import ContactForm from "./ContactForm";
 import { getPortfolio } from "@/lib/getPortfolio";
 import { SITE, SITE_URL } from "@/lib/site";
@@ -31,7 +32,6 @@ export default async function ContactPage() {
     },
   };
 
-  // tel: needs digits and a leading + only (strip spaces/formatting).
   const telHref = `tel:${personalInfo.phone.replace(/[^\d+]/g, "")}`;
 
   const directLinks = [
@@ -93,95 +93,121 @@ export default async function ContactPage() {
           lead={
             <>
               I&apos;m available for remote freelance projects worldwide — full-stack
-              builds, AI integration, and complete SEO. Tell me what you&apos;re
-              working on and I&apos;ll get back to you.
+              builds, AI integration, and complete SEO. Tell me what you&apos;re working
+              on and I&apos;ll get back to you.
             </>
           }
         />
 
         <div className="mt-14 grid grid-cols-1 lg:grid-cols-5 gap-12">
           {/* Form */}
-          <div className="lg:col-span-3">
+          <Reveal className="lg:col-span-3">
             <ContactForm email={rawEmail} />
-          </div>
+          </Reveal>
 
           {/* Direct info */}
-          <aside className="lg:col-span-2 space-y-8">
-            <div className="rounded-xl border border-stone-200 dark:border-ink-800 bg-stone-50 dark:bg-ink-950/60 p-6">
-              <div className="flex items-center gap-2 mb-4">
-                <span aria-hidden="true" className="relative flex h-2.5 w-2.5">
-                  <span className="absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75 animate-ping" />
-                  <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500" />
-                </span>
-                <span className="font-mono text-xs tracking-widest uppercase text-emerald-600 dark:text-emerald-400">
-                  Available for work
-                </span>
+          <aside className="lg:col-span-2 space-y-6">
+            {/* Available indicator */}
+            <Reveal delay={100}>
+              <div className="glass">
+                <div className="flex items-center gap-2 mb-3">
+                  <span aria-hidden="true" className="relative flex h-2.5 w-2.5 flex-shrink-0">
+                    <span className="absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75 animate-ping" />
+                    <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500" />
+                  </span>
+                  <span className="font-mono text-xs tracking-widest uppercase text-emerald-600 dark:text-emerald-400">
+                    Available for work
+                  </span>
+                </div>
+                <p className="font-body text-sm text-mute leading-relaxed">
+                  Currently open to freelance and contract work. Based in Karachi,
+                  Pakistan (GMT+5) and comfortable collaborating async with teams in any
+                  timezone.
+                </p>
               </div>
-              <p className="font-body text-sm text-stone-600 dark:text-ink-300 leading-relaxed">
-                Currently open to freelance and contract work. Based in Karachi,
-                Pakistan (GMT+5) and comfortable collaborating async with teams in any
-                timezone.
-              </p>
-            </div>
+            </Reveal>
 
-            <div className="rounded-xl border border-stone-200 dark:border-ink-800 p-6">
-              <h2 className="font-mono text-xs tracking-widest uppercase text-accent mb-4">Reach me directly</h2>
-              <ul className="space-y-2.5" role="list">
-                {directLinks.map((link) => (
-                  <li key={link.label}>
-                    <a
-                      href={link.href}
-                      target={link.external ? "_blank" : undefined}
-                      rel={link.external ? "noopener noreferrer" : undefined}
-                      aria-label={`${link.label}: ${link.value}${link.external ? " (opens in new tab)" : ""}`}
-                      className="group flex items-center gap-3 rounded-lg border border-stone-200 dark:border-ink-800 px-3 py-2.5 hover:border-accent/60 hover:bg-accent/5 transition-colors"
-                    >
-                      <span className="flex-shrink-0 text-stone-400 dark:text-ink-500 group-hover:text-accent transition-colors">
-                        {link.icon}
-                      </span>
-                      <span className="flex flex-col min-w-0">
-                        <span className="font-mono text-[10px] tracking-widest uppercase text-stone-400 dark:text-ink-500">{link.label}</span>
-                        <span className="font-body text-sm text-stone-800 dark:text-ink-200 group-hover:text-accent transition-colors truncate">{link.value}</span>
-                      </span>
-                      <svg aria-hidden="true" className="ml-auto flex-shrink-0 text-stone-300 dark:text-ink-600 group-hover:text-accent group-hover:translate-x-0.5 transition-all" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                        <path d="M5 12h14M12 5l7 7-7 7" />
-                      </svg>
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </div>
+            {/* Direct links */}
+            <Reveal delay={160}>
+              <div className="glass">
+                <h2
+                  className="font-mono text-xs tracking-widest uppercase mb-4"
+                  style={{ color: "var(--a)" }}
+                >
+                  Reach me directly
+                </h2>
+                <ul className="space-y-2.5" role="list">
+                  {directLinks.map((link) => (
+                    <li key={link.label}>
+                      <a
+                        href={link.href}
+                        target={link.external ? "_blank" : undefined}
+                        rel={link.external ? "noopener noreferrer" : undefined}
+                        aria-label={`${link.label}: ${link.value}${link.external ? " (opens in new tab)" : ""}`}
+                        className="group flex items-center gap-3 rounded-xl border border-line px-3 py-2.5 transition-colors hover:border-a"
+                      >
+                        <span className="flex-shrink-0 text-mute group-hover:text-a transition-colors">
+                          {link.icon}
+                        </span>
+                        <span className="flex flex-col min-w-0">
+                          <span className="font-mono text-[10px] tracking-widest uppercase text-mute">
+                            {link.label}
+                          </span>
+                          <span className="font-body text-sm text-ink truncate transition-colors group-hover:text-a">
+                            {link.value}
+                          </span>
+                        </span>
+                        <svg
+                          aria-hidden="true"
+                          className="ml-auto flex-shrink-0 text-mute group-hover:text-a group-hover:translate-x-0.5 transition-all"
+                          width="15"
+                          height="15"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="2"
+                        >
+                          <path d="M5 12h14M12 5l7 7-7 7" />
+                        </svg>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </Reveal>
           </aside>
         </div>
 
         {/* What to expect */}
-        <div className="mt-16 rounded-xl border border-stone-200 dark:border-ink-800 bg-stone-50/60 dark:bg-ink-950/50 p-7 md:p-10 max-w-3xl">
-          <h2 className="font-display text-2xl md:text-3xl font-bold text-stone-900 dark:text-ink-50 mb-5">
-            What happens after you reach out
-          </h2>
-          <div className="space-y-4 font-body text-stone-600 dark:text-ink-300 leading-relaxed">
-            <p>
-              Your message comes straight to me — there&apos;s no agency or account
-              manager in between. I usually reply within a day or two with a few pointed
-              questions about your goals, timeline, and where the project stands today.
-              If it&apos;s a fit, you&apos;ll get an honest scope and a realistic
-              estimate; if it isn&apos;t, I&apos;ll tell you plainly and point you
-              somewhere better rather than take work I can&apos;t do well.
-            </p>
-            <p>
-              The projects I enjoy most are full-stack builds on Next.js, FastAPI, and
-              PostgreSQL, AI features using the OpenAI Agents SDK and RAG, and technical
-              SEO work that makes existing sites faster and easier to find. I&apos;ve
-              shipped production AI apps like the Agri Tech AI Platform, placed in the
-              Top 10 at the Innovista Agentic AI Hackathon, and worked as a Next.js
-              Developer at N6N where I cut production bugs by 30% with automated testing.
-              Whether you&apos;re a founder validating an idea or a team that just needs
-              an extra pair of experienced hands, tell me what you&apos;re building and
-              what &quot;done&quot; looks like — the more context you share, the more
-              useful my first reply will be.
-            </p>
+        <Reveal className="mt-16">
+          <div className="glass max-w-3xl">
+            <h2 className="font-display text-2xl md:text-3xl font-bold text-ink mb-5">
+              What happens after you reach out
+            </h2>
+            <div className="space-y-4 font-body text-mute leading-relaxed">
+              <p>
+                Your message comes straight to me — there&apos;s no agency or account
+                manager in between. I usually reply within a day or two with a few pointed
+                questions about your goals, timeline, and where the project stands today.
+                If it&apos;s a fit, you&apos;ll get an honest scope and a realistic
+                estimate; if it isn&apos;t, I&apos;ll tell you plainly and point you
+                somewhere better rather than take work I can&apos;t do well.
+              </p>
+              <p>
+                The projects I enjoy most are full-stack builds on Next.js, FastAPI, and
+                PostgreSQL, AI features using the OpenAI Agents SDK and RAG, and technical
+                SEO work that makes existing sites faster and easier to find. I&apos;ve
+                shipped production AI apps like the Agri Tech AI Platform, placed in the
+                Top 10 at the Innovista Agentic AI Hackathon, and worked as a Next.js
+                Developer at N6N where I cut production bugs by 30% with automated testing.
+                Whether you&apos;re a founder validating an idea or a team that just needs
+                an extra pair of experienced hands, tell me what you&apos;re building and
+                what &quot;done&quot; looks like — the more context you share, the more
+                useful my first reply will be.
+              </p>
+            </div>
           </div>
-        </div>
+        </Reveal>
       </section>
     </PageFrame>
   );

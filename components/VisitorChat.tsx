@@ -14,6 +14,9 @@ const INITIAL_MESSAGE: Message = {
   content: "Hi! I'm Hamza's assistant. Ask me anything about his skills, projects, or experience.",
 };
 
+/* Gradient used for the toggle bubble, send button, and user bubbles */
+const GRAD = "linear-gradient(135deg, var(--a), var(--c))";
+
 export default function VisitorChat() {
   const [isOpen, setIsOpen] = useState(false);
   const [messages, setMessages] = useState<Message[]>([INITIAL_MESSAGE]);
@@ -84,48 +87,51 @@ export default function VisitorChat() {
       {/* ── Chat panel ── */}
       <div
         aria-live="polite"
-        className={`transition-all duration-300 ease-out origin-bottom-right ${
-          isOpen
-            ? "opacity-100 scale-100 translate-y-0"
-            : "opacity-0 scale-95 translate-y-3 pointer-events-none"
-        }`}
+        style={{
+          transformOrigin: "bottom right",
+          perspective: "1200px",
+          transform: isOpen
+            ? "rotateX(0deg) scale(1) translateY(0)"
+            : "rotateX(-14deg) scale(0.95) translateY(12px)",
+          opacity: isOpen ? 1 : 0,
+          pointerEvents: isOpen ? "auto" : "none",
+          transition: "transform 0.38s cubic-bezier(.2,.8,.2,1), opacity 0.3s ease",
+        }}
       >
         <div
-          className="flex flex-col rounded-2xl border shadow-2xl overflow-hidden"
+          className="flex flex-col rounded-2xl overflow-hidden shadow-2xl"
           style={{
             width: "min(360px, calc(100vw - 2.5rem))",
             maxHeight: "min(520px, calc(100vh - 140px))",
-            background: "var(--bg-card)",
-            borderColor: "var(--border-main)",
-            backdropFilter: "blur(20px)",
-            WebkitBackdropFilter: "blur(20px)",
+            background: "var(--glass)",
+            border: "1px solid var(--line)",
+            backdropFilter: "blur(24px)",
+            WebkitBackdropFilter: "blur(24px)",
           }}
         >
           {/* Header */}
           <div
-            className="flex items-center justify-between px-4 py-3 flex-shrink-0 border-b"
-            style={{
-              background: "var(--bg-surface)",
-              borderColor: "var(--border-sub)",
-            }}
+            className="flex items-center justify-between px-4 py-3 flex-shrink-0"
+            style={{ borderBottom: "1px solid var(--line)" }}
           >
             <div className="flex items-center gap-3">
+              {/* Avatar */}
               <div
-                className="flex items-center justify-center w-8 h-8 rounded-full text-sm font-semibold select-none"
-                style={{ background: "var(--accent)", color: "#0f0f0e" }}
+                className="flex items-center justify-center w-8 h-8 rounded-full text-sm font-bold select-none flex-shrink-0"
+                style={{ background: GRAD, color: "#fff" }}
               >
                 H
               </div>
               <div>
                 <p
-                  className="text-sm font-semibold leading-none"
-                  style={{ color: "var(--text-high)", fontFamily: "var(--font-dm-sans)" }}
+                  className="text-sm font-semibold leading-none text-ink"
+                  style={{ fontFamily: "var(--font-outfit)" }}
                 >
                   Ask about Hamza
                 </p>
                 <p
-                  className="text-[10px] mt-0.5 tracking-wide"
-                  style={{ color: "var(--accent)", fontFamily: "var(--font-space-mono)" }}
+                  className="text-[10px] mt-0.5 tracking-wide font-mono"
+                  style={{ color: "var(--a)" }}
                 >
                   AI Assistant · online
                 </p>
@@ -135,8 +141,7 @@ export default function VisitorChat() {
             <button
               onClick={() => setIsOpen(false)}
               aria-label="Close chat"
-              className="rounded-lg p-1.5 transition-colors hover:bg-[var(--border-sub)]"
-              style={{ color: "var(--text-low)" }}
+              className="rounded-lg p-1.5 transition-colors text-mute hover:text-ink"
             >
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round">
                 <path d="M18 6L6 18M6 6l12 12" />
@@ -150,22 +155,25 @@ export default function VisitorChat() {
             style={{ minHeight: 0 }}
           >
             {messages.map((msg, i) => (
-              <div key={i} className={`flex ${msg.role === "user" ? "justify-end" : "justify-start"}`}>
+              <div
+                key={i}
+                className={`flex ${msg.role === "user" ? "justify-end" : "justify-start"}`}
+              >
                 <div
                   className="max-w-[85%] px-3.5 py-2 rounded-2xl text-sm leading-relaxed"
                   style={
                     msg.role === "user"
                       ? {
-                          background: "var(--accent)",
-                          color: "#0f0f0e",
-                          fontFamily: "var(--font-dm-sans)",
+                          background: GRAD,
+                          color: "#fff",
+                          fontFamily: "var(--font-outfit)",
                           borderBottomRightRadius: "6px",
                         }
                       : {
-                          background: "var(--bg-surface)",
-                          color: "var(--text-high)",
-                          border: "1px solid var(--border-sub)",
-                          fontFamily: "var(--font-dm-sans)",
+                          background: "var(--glass)",
+                          color: "var(--ink)",
+                          border: "1px solid var(--line)",
+                          fontFamily: "var(--font-outfit)",
                           borderBottomLeftRadius: "6px",
                         }
                   }
@@ -196,10 +204,10 @@ export default function VisitorChat() {
             {isTyping && (
               <div className="flex justify-start">
                 <div
-                  className="px-3.5 py-3 rounded-2xl border"
+                  className="px-3.5 py-3 rounded-2xl"
                   style={{
-                    background: "var(--bg-surface)",
-                    borderColor: "var(--border-sub)",
+                    background: "var(--glass)",
+                    border: "1px solid var(--line)",
                     borderBottomLeftRadius: "6px",
                   }}
                 >
@@ -209,7 +217,7 @@ export default function VisitorChat() {
                         key={i}
                         className="w-1.5 h-1.5 rounded-full animate-bounce"
                         style={{
-                          background: "var(--accent)",
+                          background: "var(--a)",
                           animationDelay: `${i * 0.15}s`,
                           animationDuration: "0.8s",
                         }}
@@ -217,7 +225,7 @@ export default function VisitorChat() {
                     ))}
                   </span>
                   {slowHint && (
-                    <p className="mt-2 text-[11px] leading-snug" style={{ color: "var(--text-mid)" }}>
+                    <p className="mt-2 text-[11px] leading-snug text-mute">
                       Waking up the assistant — this can take up to a minute on the first message.
                     </p>
                   )}
@@ -230,11 +238,8 @@ export default function VisitorChat() {
 
           {/* Input row */}
           <div
-            className="flex items-center gap-2 px-3 py-3 border-t flex-shrink-0"
-            style={{
-              background: "var(--bg-surface)",
-              borderColor: "var(--border-sub)",
-            }}
+            className="flex items-center gap-2 px-3 py-3 flex-shrink-0"
+            style={{ borderTop: "1px solid var(--line)" }}
           >
             <input
               ref={inputRef}
@@ -245,25 +250,22 @@ export default function VisitorChat() {
               placeholder="Ask something…"
               disabled={isTyping}
               aria-label="Chat input"
-              className="flex-1 bg-transparent outline-none text-sm disabled:opacity-40"
-              style={{
-                color: "var(--text-high)",
-                fontFamily: "var(--font-dm-sans)",
-              }}
+              className="flex-1 bg-transparent outline-none text-sm text-ink placeholder:text-mute disabled:opacity-40"
+              style={{ fontFamily: "var(--font-outfit)" }}
             />
             <button
               onClick={sendMessage}
               disabled={!input.trim() || isTyping}
               aria-label="Send message"
               className="flex-shrink-0 flex items-center justify-center w-8 h-8 rounded-full transition-all duration-200 hover:scale-105 disabled:opacity-40 disabled:cursor-not-allowed"
-              style={{ background: "var(--accent)" }}
+              style={{ background: GRAD }}
             >
               <svg
                 width="14"
                 height="14"
                 viewBox="0 0 24 24"
                 fill="none"
-                stroke="#0f0f0e"
+                stroke="#fff"
                 strokeWidth="2.5"
                 strokeLinecap="round"
                 strokeLinejoin="round"
@@ -281,20 +283,20 @@ export default function VisitorChat() {
         onClick={() => setIsOpen((o) => !o)}
         aria-label={isOpen ? "Close chat" : "Chat with Hamza's AI assistant"}
         aria-expanded={isOpen}
-        className="relative flex items-center justify-center rounded-full shadow-lg transition-all duration-300 hover:scale-110 flex-shrink-0"
+        className="relative flex items-center justify-center rounded-full transition-all duration-300 hover:scale-110 flex-shrink-0"
         style={{
           width: 52,
           height: 52,
-          background: "var(--accent)",
-          boxShadow: "0 8px 24px rgba(200,169,110,0.35)",
+          background: GRAD,
+          boxShadow: "0 8px 24px color-mix(in srgb, var(--a) 35%, transparent)",
         }}
       >
         {/* Pulse ring — only when closed */}
         {!isOpen && (
           <span
             aria-hidden="true"
-            className="absolute inset-0 rounded-full animate-ping opacity-20"
-            style={{ background: "var(--accent)" }}
+            className="absolute inset-0 rounded-full animate-ping opacity-25"
+            style={{ background: "var(--a)" }}
           />
         )}
 
@@ -304,7 +306,7 @@ export default function VisitorChat() {
           height="23"
           viewBox="0 0 24 24"
           fill="none"
-          stroke="#0f0f0e"
+          stroke="#fff"
           strokeWidth="2"
           strokeLinecap="round"
           strokeLinejoin="round"
@@ -322,7 +324,7 @@ export default function VisitorChat() {
           height="19"
           viewBox="0 0 24 24"
           fill="none"
-          stroke="#0f0f0e"
+          stroke="#fff"
           strokeWidth="2.5"
           strokeLinecap="round"
           aria-hidden="true"

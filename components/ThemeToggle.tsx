@@ -11,20 +11,20 @@ export default function ThemeToggle() {
       onClick={toggle}
       aria-label={isLight ? "Switch to dark mode" : "Switch to light mode"}
       title={isLight ? "Switch to dark mode" : "Switch to light mode"}
-      className="relative w-9 h-9 flex items-center justify-center rounded-lg border
-        border-stone-300 dark:border-ink-700
-        text-stone-500 dark:text-ink-400
-        hover:border-accent hover:text-accent
-        bg-white/60 dark:bg-transparent
-        transition-all duration-300 overflow-hidden group"
+      className="relative h-9 w-9 flex items-center justify-center rounded-xl transition-all duration-300 overflow-hidden focus-visible:outline-none"
+      style={{
+        border: "1px solid var(--line)",
+        background: "var(--glass)",
+        backdropFilter: "blur(12px)",
+        WebkitBackdropFilter: "blur(12px)",
+        color: "var(--a)",
+      }}
     >
-      {/* Sun — visible in dark mode (click to go light) */}
+      {/* Sun — shown in dark mode */}
       <span
         aria-hidden="true"
         className={`absolute transition-all duration-500 ${
-          isLight
-            ? "opacity-0 scale-50 rotate-90"
-            : "opacity-100 scale-100 rotate-0"
+          isLight ? "opacity-0 scale-50 rotate-90" : "opacity-100 scale-100 rotate-0"
         }`}
       >
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
@@ -40,26 +40,17 @@ export default function ThemeToggle() {
         </svg>
       </span>
 
-      {/* Moon — visible in light mode (click to go dark) */}
+      {/* Moon — shown in light mode */}
       <span
         aria-hidden="true"
         className={`absolute transition-all duration-500 ${
-          isLight
-            ? "opacity-100 scale-100 rotate-0"
-            : "opacity-0 scale-50 -rotate-90"
+          isLight ? "opacity-100 scale-100 rotate-0" : "opacity-0 scale-50 -rotate-90"
         }`}
       >
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
           <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
         </svg>
       </span>
-
-      {/* Hover ring glow */}
-      <span
-        aria-hidden="true"
-        className="absolute inset-0 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300"
-        style={{ background: "radial-gradient(circle, rgba(200,169,110,0.12) 0%, transparent 70%)" }}
-      />
     </button>
   );
 }

@@ -52,10 +52,6 @@ export default async function BlogPostPage({
   const post = getPost(slug);
   if (!post) notFound();
 
-  // Related posts for internal linking at the foot of the article: rank the other
-  // posts by how many tags they share with this one (most in common first), break
-  // ties by recency, and take the top 3. Posts with no shared tags naturally sort
-  // last, so this still falls back to recent posts when there's no tag overlap.
   const related = getAllPosts()
     .filter((p) => p.slug !== slug)
     .map((p) => ({ post: p, shared: p.tags.filter((t) => post.tags.includes(t)).length }))
@@ -96,7 +92,10 @@ export default async function BlogPostPage({
       <article className="max-w-3xl mx-auto px-6 md:px-10 pt-32 pb-20 md:pt-40 md:pb-28">
         {/* Breadcrumb */}
         <nav aria-label="Breadcrumb" className="mb-8">
-          <Link href="/blog" className="inline-flex items-center gap-1.5 font-mono text-xs text-stone-500 dark:text-ink-400 hover:text-accent transition-colors">
+          <Link
+            href="/blog"
+            className="inline-flex items-center gap-1.5 font-mono text-xs text-mute transition-colors hover:text-ink"
+          >
             <svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
               <path d="M19 12H5M12 19l-7-7 7-7" />
             </svg>
@@ -105,18 +104,18 @@ export default async function BlogPostPage({
         </nav>
 
         <header className="mb-10">
-          <div className="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-xs text-stone-500 dark:text-ink-500 mb-5">
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-xs text-mute mb-5">
             <time dateTime={post.date}>{formatDate(post.date)}</time>
             <span aria-hidden="true">·</span>
             <span>{post.readingTime}</span>
           </div>
-          <h1 className="font-display text-3xl sm:text-4xl md:text-5xl font-bold leading-tight tracking-tight text-stone-900 dark:text-ink-50">
+          <h1 className="font-display text-3xl sm:text-4xl md:text-5xl font-bold leading-tight tracking-tight text-ink">
             {post.title}
           </h1>
           {post.tags.length > 0 && (
             <ul className="flex flex-wrap gap-2 mt-6" role="list">
               {post.tags.map((tag) => (
-                <li key={tag} className="font-mono text-[11px] px-2.5 py-1 rounded-full border border-stone-200 dark:border-ink-700 text-stone-500 dark:text-ink-400">
+                <li key={tag} className="tag">
                   {tag}
                 </li>
               ))}
@@ -130,20 +129,41 @@ export default async function BlogPostPage({
 
         {/* FAQ */}
         {post.faqs.length > 0 && (
-          <section aria-labelledby="faq-heading" className="mt-16 pt-10 border-t border-stone-200 dark:border-ink-800">
-            <h2 id="faq-heading" className="font-display text-2xl md:text-3xl font-bold text-stone-900 dark:text-ink-50 mb-8">
+          <section
+            aria-labelledby="faq-heading"
+            className="mt-16 pt-10"
+            style={{ borderTop: "1px solid var(--line)" }}
+          >
+            <h2
+              id="faq-heading"
+              className="font-display text-2xl md:text-3xl font-bold text-ink mb-8"
+            >
               Frequently Asked Questions
             </h2>
             <div className="space-y-4">
               {post.faqs.map((faq) => (
-                <details key={faq.q} className="group rounded-xl border border-stone-200 dark:border-ink-800 bg-stone-50/60 dark:bg-ink-950/50 p-5 md:p-6">
-                  <summary className="flex items-center justify-between gap-4 cursor-pointer list-none font-display text-lg font-semibold text-stone-900 dark:text-ink-50">
+                <details key={faq.q} className="glass group">
+                  <summary className="flex items-center justify-between gap-4 cursor-pointer list-none [&::-webkit-details-marker]:hidden font-display text-lg font-semibold text-ink p-6">
                     {faq.q}
-                    <svg aria-hidden="true" className="flex-shrink-0 transition-transform duration-300 group-open:rotate-45 text-accent" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
-                      <line x1="12" y1="5" x2="12" y2="19" /><line x1="5" y1="12" x2="19" y2="12" />
+                    <svg
+                      aria-hidden="true"
+                      className="flex-shrink-0 transition-transform duration-300 group-open:rotate-45"
+                      style={{ color: "var(--a)" }}
+                      width="18"
+                      height="18"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2.5"
+                    >
+                      <line x1="12" y1="5" x2="12" y2="19" />
+                      <line x1="5" y1="12" x2="19" y2="12" />
                     </svg>
                   </summary>
-                  <p className="font-body text-stone-600 dark:text-ink-300 leading-relaxed mt-4">
+                  <p
+                    className="font-body text-mute leading-relaxed px-6 pb-6"
+                    style={{ borderTop: "1px solid var(--line)", paddingTop: "1rem" }}
+                  >
                     {faq.a}
                   </p>
                 </details>
@@ -153,22 +173,50 @@ export default async function BlogPostPage({
         )}
 
         {/* Cross-links / CTA */}
-        <section className="mt-16 rounded-xl border border-stone-200 dark:border-ink-800 bg-stone-50 dark:bg-ink-950/60 p-8">
-          <p className="font-body text-stone-600 dark:text-ink-300 mb-5">
+        <section className="mt-16 glass p-8">
+          <p className="font-body text-mute mb-5">
             I build exactly this kind of work for clients. See{" "}
-            <Link href="/projects" className="text-accent hover:text-accent-light underline underline-offset-4 decoration-accent/40">my projects</Link>{" "}
+            <Link
+              href="/projects"
+              className="underline underline-offset-4 transition-colors hover:text-ink"
+              style={{ color: "var(--a)", textDecorationColor: "color-mix(in srgb, var(--a) 40%, transparent)" }}
+            >
+              my projects
+            </Link>{" "}
             or the{" "}
-            <Link href="/services" className="text-accent hover:text-accent-light underline underline-offset-4 decoration-accent/40">services I offer</Link>, then{" "}
-            <Link href="/contact" className="text-accent hover:text-accent-light underline underline-offset-4 decoration-accent/40">let&apos;s talk</Link>.
+            <Link
+              href="/services"
+              className="underline underline-offset-4 transition-colors hover:text-ink"
+              style={{ color: "var(--a)", textDecorationColor: "color-mix(in srgb, var(--a) 40%, transparent)" }}
+            >
+              services I offer
+            </Link>
+            , then{" "}
+            <Link
+              href="/contact"
+              className="underline underline-offset-4 transition-colors hover:text-ink"
+              style={{ color: "var(--a)", textDecorationColor: "color-mix(in srgb, var(--a) 40%, transparent)" }}
+            >
+              let&apos;s talk
+            </Link>
+            .
           </p>
 
           {related.length > 0 && (
-            <div className="mt-6 pt-6 border-t border-stone-200 dark:border-ink-800">
-              <h2 className="font-mono text-xs tracking-widest uppercase text-accent mb-4">Related posts</h2>
+            <div className="mt-6 pt-6" style={{ borderTop: "1px solid var(--line)" }}>
+              <h2
+                className="font-mono text-xs tracking-widest uppercase mb-4"
+                style={{ color: "var(--a)" }}
+              >
+                Related posts
+              </h2>
               <ul className="space-y-2" role="list">
                 {related.map((r) => (
                   <li key={r.slug}>
-                    <Link href={`/blog/${r.slug}`} className="font-body text-stone-700 dark:text-ink-200 hover:text-accent transition-colors">
+                    <Link
+                      href={`/blog/${r.slug}`}
+                      className="font-body text-mute hover:text-ink transition-colors"
+                    >
                       → {r.title}
                     </Link>
                   </li>
